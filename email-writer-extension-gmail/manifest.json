@@ -1,0 +1,29 @@
+{
+    "manifest_version": 3,
+    "name": "Email Writer Assistant for Outlook",
+    "version": "1.0",
+    "permissions": ["activeTab", "scripting", "storage"],
+    "host_permissions": [
+      "https://localhost:8080/*",
+      "https://outlook.live.com/*",
+      "https://outlook.office.com/*",
+      "https://*.office.com/*"
+    ],
+    "content_scripts": [
+      {
+        "matches": [
+          "https://outlook.live.com/*",
+          "https://outlook.office.com/*",
+          "https://*.office.com/*"
+        ],
+        "js": ["content.js"],
+        "css": ["content.css"],
+        "run_at": "document_end",
+        "all_frames": true           
+      }
+    ],
+    "web_accessible_resources": [
+      { "resources": ["icons/*"], "matches": ["https://*/*"] }
+    ]
+  }
+  
